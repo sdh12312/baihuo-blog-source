@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>内容管理 · d2b on AIR</title><link rel="stylesheet" href="/fonts.css?v=12"><link rel="stylesheet" href="/styles.css?v=15"><link rel="stylesheet" href="/writing-editor.css?v=2"><link rel="stylesheet" href="/admin.css?v=13"><link rel="stylesheet" href="/theme.css?v=3"><script src="/theme.js?v=2"></script></head>
+<body data-direction="bc"><main class="admin-shell"><header class="admin-header"><div><a href="/?view=public#home">← 查看博客</a><h1>写作台</h1></div><div class="admin-header-controls"><button type="button" data-theme-toggle aria-pressed="false" hidden>暗色模式</button><button id="logout" hidden>退出登录</button></div></header>
+<p id="notice" role="status" aria-live="polite"></p>
+<form id="login" hidden><h2 id="login-title">登录</h2><p id="login-help"></p><label>管理密码<input id="password" type="password" autocomplete="current-password" required maxlength="128"></label><button class="primary" type="submit">继续</button></form>
+<section id="workspace" hidden>
+<div class="writing-desk">
+  <section class="desk-upload" aria-labelledby="upload-title">
+    <h2 id="upload-title">从文件开始</h2>
+    <p id="upload-help">导入 DOCX、TXT 或 Markdown 文件，最多 1 MB。导入后可继续编辑草稿。</p>
+    <div class="desk-actions">
+      <button id="upload-article" type="button" aria-describedby="upload-help">上传长文</button>
+      <button id="upload-novel" type="button" aria-describedby="upload-help">上传小说</button>
+    </div>
+    <input id="draft-file" type="file" accept=".docx,.txt,.md,.markdown" hidden>
+  </section>
+  <form id="quick-essay" aria-labelledby="essay-title">
+    <h2 id="essay-title">写随笔</h2>
+    <label>标题（可留空）<input id="essay-name" maxlength="200"></label>
+    <div class="writing-editor" data-editor-view="write">
+      <label>正文格式<select id="essay-format"><option value="markdown">Markdown</option><option value="text">纯文本</option></select></label>
+      <div class="writing-panes">
+        <label class="writing-source">正文<textarea id="essay-body" rows="4" maxlength="500000" required></textarea></label>
+        <div class="writing-result"><p class="preview-status"></p><div class="writing-preview prose" aria-label="正文预览"></div></div>
+      </div>
+    </div>
+    <div class="desk-actions">
+      <button type="submit" value="draft">保存草稿</button>
+      <button class="primary" type="submit" value="publish">发布随笔</button>
+    </div>
+    <p id="essay-status" role="status"></p>
+  </form>
+</div>
+<div class="admin-grid" id="content-workspace">
+  <form id="editor">
+    <h2 id="editor-title">新建内容</h2><input id="item-id" type="hidden">
+    <div class="editor-meta">
+      <label>标题<input id="title" required maxlength="200"></label>
+      <label>分类<select id="kind"><option>文章</option><option>随笔</option><option>小说</option><option>语录</option></select></label>
+    </div>
+    <details class="editor-options"><summary>摘要与文本导入</summary>
+      <label>摘要（可留空）<textarea id="summary" rows="2" maxlength="1000"></textarea></label>
+      <label>载入 TXT 或 Markdown<input id="file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+    </details>
+    <div class="writing-editor" data-editor-view="write">
+      <label>正文格式<select id="format"><option value="markdown">Markdown</option><option value="text">纯文本</option></select></label>
+      <div class="writing-panes">
+        <label class="writing-source">正文<textarea id="body" rows="16" required maxlength="500000"></textarea></label>
+        <div class="writing-result"><p class="preview-status"></p><div class="writing-preview prose" aria-label="正文预览"></div></div>
+      </div>
+    </div>
+    <div class="editor-actions"><label class="checkbox"><input id="published" type="checkbox">公开发布</label><div><button id="reset-editor" type="button">新建另一篇</button><button class="primary" type="submit">保存</button></div></div>
+    <p id="editor-status" role="status"></p>
+  </form>
+  <aside class="admin-library">
+    <form id="recommendation">
+      <h2>首页推荐</h2>
+      <label>作品<select id="recommendation-item"><option value="">关闭推荐</option></select></label>
+      <label>推荐语（可留空）<textarea id="recommendation-reason" rows="3" maxlength="500" disabled></textarea></label>
+      <button type="submit">保存推荐</button><p id="recommendation-status" role="status"></p>
+    </form>
+    <section>
+      <div class="library-heading"><h2>我的内容</h2><button id="export" type="button">导出备份</button></div>
+      <label>筛选<select id="filter"><option value="">全部</option><option>文章</option><option>随笔</option><option>小说</option><option>语录</option></select></label>
+      <div id="items"></div>
+    </section>
+  </aside>
+</div></section></main><script type="module" src="/admin.js?v=13"></script></body></html>

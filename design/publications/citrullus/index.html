@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>《Citrullus》 · 刊物预览</title>
+  <link rel="stylesheet" href="/publication.css?v=3">
+  <link rel="stylesheet" href="/theme.css?v=5"><script src="/theme.js?v=4"></script>
+</head>
+<body class="publication-page">
+  <header class="publication-header">
+    <div><a class="publication-back" href="/?view=public#club" data-section-notice="club" aria-haspopup="dialog">← 同好会</a><h1>Citrullus</h1></div>
+    <div class="publication-actions">
+      <a href="/publications/citrullus/citrullus.pdf" target="_blank" rel="noopener">PDF 原件 <span aria-hidden="true">↗</span></a>
+      <button type="button" data-theme-toggle aria-pressed="false" hidden>暗色模式</button>
+      <button id="reader-motion" type="button" aria-pressed="false">暂停动态</button>
+    </div>
+  </header>
+  <main class="publication-reader" data-pages="/publications/citrullus/pages.json">
+    <nav class="reader-controls" aria-label="刊物翻页">
+      <div class="reader-turn-controls">
+        <button id="reader-prev" type="button" disabled><span aria-hidden="true">←</span> <span>上一页</span></button>
+        <form id="reader-jump">
+          <label class="sr-only" for="reader-page">跳到页码</label>
+          <input id="reader-page" type="number" min="1" step="1" inputmode="numeric" value="1" required disabled>
+          <span class="reader-count" aria-hidden="true"></span>
+          <button type="submit" class="sr-only" disabled>跳转</button>
+        </form>
+        <button id="reader-next" type="button" disabled><span>下一页</span> <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="reader-options">
+        <div class="reader-contents">
+          <button type="button" id="reader-contents-toggle" aria-expanded="false" aria-controls="reader-chapters">目录</button>
+          <ul id="reader-chapters" aria-label="《Citrullus》章节" hidden>
+            <li><a href="#page-1">前言 <small>01</small></a></li>
+            <li><a href="#page-2">原刊目录 <small>02</small></a></li>
+            <li><a href="#page-4">夏日与透明物 <small>04</small></a></li>
+            <li><a href="#page-26">梦、现实与自我 <small>26</small></a></li>
+            <li><a href="#page-60">欲望，执念与深渊 <small>60</small></a></li>
+            <li><a href="#page-78">黄金时代、创作与终末感 <small>78</small></a></li>
+            <li><a href="#page-99">尾声 <small>99</small></a></li>
+            <li><a href="#page-115">后记 <small>115</small></a></li>
+          </ul>
+        </div>
+        <button id="reader-zoom" type="button" aria-pressed="false">放大</button>
+      </div>
+      <div class="reader-progress" aria-hidden="true"><i></i></div>
+    </nav>
+    <section class="reader-desk" aria-label="《Citrullus》刊物预览">
+      <div class="publication-stage" data-page="1">
+        <figure class="publication-sheet">
+          <img src="/publications/citrullus/page-001.webp" width="1320" height="1847"
+               alt="《Citrullus》第 1 页" draggable="false" fetchpriority="high">
+        </figure>
+      </div>
+      <p id="reader-status" class="reader-status" role="status"></p>
+      <button type="button" id="reader-retry" class="reader-retry" hidden>重试</button>
+      <noscript><p>可使用上方「PDF 原件」阅读完整刊物。</p></noscript>
+    </section>
+  </main>
+  <script type="module" src="/publication.js?v=3"></script>
+</body>
+</html>

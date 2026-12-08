@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>d2b on AIR</title><link rel="stylesheet" href="fonts.css?v=12"><link rel="stylesheet" href="styles.css?v=17"><link rel="stylesheet" href="/literary.css?v=4"><link rel="stylesheet" href="/writing-editor.css"><link rel="stylesheet" href="/theme.css?v=5"><script src="/theme.js?v=4"></script></head>
+<body data-direction="bc" data-view="home">
+<a class="skip" href="#sample">跳到主要内容</a>
+<aside class="review" aria-label="网站控制"><div><a class="search-link" href="/search">搜索</a><a href="/admin">管理</a><button type="button" data-theme-toggle aria-pressed="false" hidden>暗色模式</button><button id="motion-toggle" aria-pressed="false">暂停动态</button></div></aside>
+<div class="site" id="sample">
+<header class="masthead"><a class="brand" href="#home"><span class="brand-lockup"><span class="brand-wordmark" lang="en">d2b <i>on</i> <b>AIR</b></span><small>败火的博客</small></span></a><nav aria-label="栏目"><a href="#home" data-nav="home"><small>01</small> Home <span>首页</span></a><a href="#society" data-section-notice="society" aria-haspopup="dialog"><small>02</small> Society <span>社团</span></a><a href="#reader" data-nav="reader"><small>03</small> Blog <span>文章</span></a><a href="#thoughts" data-nav="thoughts"><small>04</small> Thoughts <span>随笔</span></a><a href="#novels" data-nav="novels"><small>05</small> Novels <span>小说</span></a><a href="#club" data-section-notice="club" aria-haspopup="dialog"><small>06</small> Club <span>同好会</span></a><a href="#about" data-nav="about"><small>07</small> Contact <span>联系</span></a></nav></header>
+<main>
+<section id="home" class="view">
+<div class="hero"><div class="hero-copy"><h1 id="greeting-title">d2b on AIR</h1><p id="greeting-message"></p></div><button id="random-portal" class="random-portal" type="button" hidden><span aria-hidden="true" class="portal-mark"></span>随机传送<span aria-hidden="true" class="portal-arrow">↗</span></button></div>
+<div class="contents-grid home-journal" id="writing">
+  <section class="writing" aria-labelledby="home-articles">
+    <div class="section-heading"><h2 id="home-articles">文章</h2><a class="journal-link" href="#reader">全部文章 <span aria-hidden="true">↗</span></a></div>
+    <aside class="home-recommendation" aria-labelledby="home-recommendation-title" hidden>
+      <h3 id="home-recommendation-title">推荐阅读</h3>
+      <a></a><p></p>
+    </aside>
+    <div class="journal-articles" data-content-list="文章" data-limit="5"></div>
+  </section>
+  <div class="journal-sidebar">
+    <section class="journal-shelf" aria-labelledby="home-thoughts">
+      <h2 id="home-thoughts"><a href="#thoughts">随笔 <span aria-hidden="true">↗</span></a></h2>
+      <div data-content-list="随笔" data-limit="1"></div>
+    </section>
+    <section class="journal-shelf" aria-labelledby="home-novels">
+      <h2 id="home-novels"><a href="#novels">小说 <span aria-hidden="true">↗</span></a></h2>
+      <div data-content-list="小说" data-limit="1"></div>
+    </section>
+    <section class="journal-shelf" aria-labelledby="home-club">
+      <h2 id="home-club"><a href="#club" data-section-notice="club" aria-haspopup="dialog">同好会 <span aria-hidden="true">↗</span></a></h2>
+      <p class="journal-club-name">西瓜绊箱视觉研</p>
+    </section>
+  </div>
+</div>
+</section>
+<section id="reader" class="view collection" data-collection="文章" hidden>
+  <header class="personal-header collection-heading">
+    <div><h1>文章</h1><p>视觉小说评论与创作观察。</p></div>
+    <a class="collection-link" href="/search">搜索文章 <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="collection-tools" hidden></div>
+  <div class="collection-index-heading">
+    <span data-collection-count role="status"></span>
+    <label hidden>年份 <select id="article-year"><option value="">全部</option></select></label>
+  </div>
+  <div class="content-index reader-index collection-list" data-content-list="文章" data-all></div>
+</section>
+<section id="thoughts" class="view collection" data-collection="随笔" hidden>
+  <header class="personal-header collection-heading">
+    <div><h1>随笔</h1></div>
+  </header>
+  <div class="collection-tools" hidden></div>
+  <div class="content-index collection-list" data-content-list="随笔" data-all></div>
+</section>
+<section id="novels" class="view collection" data-collection="小说" hidden>
+  <header class="personal-header collection-heading">
+    <div><h1>小说</h1></div>
+  </header>
+  <div class="collection-tools" hidden></div>
+  <div class="content-index collection-list" data-content-list="小说" data-all></div>
+</section>
+<template id="inline-editor-template">
+  <div class="inline-editor-bar">
+    <button class="inline-editor-open" type="button"></button>
+    <button class="inline-drafts-open" type="button">打开草稿</button>
+    <a class="collection-link inline-preview" target="_blank" rel="noopener">访客预览 <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="inline-editor-notice" role="status"></p>
+  <label class="inline-draft-picker" hidden>选择草稿<select></select></label>
+  <form class="inline-editor" hidden>
+    <fieldset>
+      <legend></legend>
+      <label>标题 <input name="title" maxlength="200"></label>
+      <div class="writing-editor" data-editor-view="write">
+        <label>正文格式<select name="format"><option value="markdown">Markdown</option><option value="text">纯文本</option></select></label>
+        <div class="writing-panes">
+          <label class="writing-source">正文 <textarea name="body" rows="7" maxlength="500000" required></textarea></label>
+          <div class="writing-result"><p class="preview-status"></p><div class="writing-preview prose" aria-label="正文预览"></div></div>
+        </div>
+      </div>
+      <details class="inline-summary"><summary>摘要（可留空）</summary><textarea name="summary" aria-label="摘要" rows="2" maxlength="1000"></textarea></details>
+      <div class="inline-editor-actions">
+        <button type="submit" class="inline-draft" value="draft">保存草稿</button>
+        <button type="submit" class="inline-publish" value="publish">发布</button>
+        <button type="button" class="inline-editor-close">收起</button>
+      </div>
+    </fieldset>
+  </form>
+</template>
+<section id="club" class="view club-page" hidden>
+  <header class="personal-header club-heading">
+    <div><h1>西瓜绊箱视觉研</h1>
+    <p>一个视觉小说同好会。名字取自田中罗密欧的《家族计划 ～绊箱～》。</p>
+    <a class="club-outlink" href="https://chii.in/group/xhu_vnclub">Bangumi 小组 <span aria-hidden="true">↗</span></a></div>
+    <!-- 配置刊物资源后可在这里添加刊物入口。 -->
+  </header>
+  <section class="club-history" aria-labelledby="club-history-title">
+    <header class="club-history-heading">
+      <h2 id="club-history-title">时间线</h2>
+      <nav aria-label="时间线年份"><a href="#club-2026">2026</a><a href="#club-2025">2025</a><a href="#club-2024">2024</a><a href="#club-2023">2023</a></nav>
+    </header>
+    <ol class="club-timeline">
+      <li id="club-2026"><time datetime="2026-07">2026 年 7 月</time><div><h3>参加上海 Galgame Only</h3><p>以同好会名义出摊，带去首本同人刊物《Citrullus》。</p></div></li>
+      <li><time datetime="2026-06-18">2026 年 6 月 18 日</time><div><h3><a href="https://bgm.tv/blog/375404">发布《Citrullus》发售公告 ↗</a></h3><p>首刊收录视觉小说评论与创作随笔，公告公开了四辑目录。</p></div></li>
+      <li><time datetime="2026-05">2026 年 5 月</time><div><h3>举办同好答题活动</h3><p>题目以主观题为主，为及格的参与者准备实体纪念证书。</p></div></li>
+      <li><time datetime="2026-04">2026 年 4 月</time><div><h3>《Citrullus》开始征稿</h3><p>确定刊物企划，陆续推进稿件与制作。</p></div></li>
+      <li><time datetime="2026">2026 年初</time><div><h3>三周年纪念活动</h3><p>举办音乐评选和第二届瓜器，并与南瓜星之灯合办角色评选。</p></div></li>
+      <li id="club-2025"><time datetime="2025-12">2025 年 12 月</time><div><h3>举办视觉小说年度分享会</h3></div></li>
+      <li><time datetime="2025-11">2025 年 11 月</time><div><h3>参与 VNFest 联合刊物</h3><p>四位成员合作撰写《黄金时代的余响：视觉小说脚本家的创作转向》。</p></div></li>
+      <li><time datetime="2025-08">2025 年 8 月</time><div><h3>与南瓜星之灯展开交流</h3><p>两家同好会随后逐步开展联合活动。</p></div></li>
+      <li><time datetime="2025">2025 年初</time><div><h3>第一届十二瓜器</h3><p>选出十二部成员喜爱的作品。同好会也有了第一代徽章与头像。</p></div></li>
+      <li id="club-2024"><time datetime="2024-10">2024 年 10 月</time><div><h3>开展新一轮招新</h3></div></li>
+      <li id="club-2023"><time datetime="2023-03-16">2023 年 3 月 16 日</time><div><h3>同好会成立</h3><p>从一个分享中文文字恋爱游戏的 QQ 群开始。</p></div></li>
+    </ol>
+  </section>
+</section>
+<section id="about" class="view" hidden>
+  <header class="personal-header"><h1 id="contacts-title">联系方式</h1></header>
+  <section class="social-section" aria-labelledby="contacts-title">
+    <div class="social-grid"></div>
+  </section>
+</section>
+<section id="entry" class="view" hidden><article class="prose entry-prose"><h1>正在读取内容</h1></article></section>
+
+</main><footer><span>d2b on AIR</span><a href="/admin">内容管理 ↗</a></footer></div>
+<script src="app.js?v=17"></script><script type="module" src="editorial-motion.js?v=14"></script><script type="module" src="spatial.js?v=18"></script><script type="module" src="/inner-motion.js?v=3"></script>
+</body></html>

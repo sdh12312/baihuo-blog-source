@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/
+.env
+.env.*
+*.sqlite3*
+*.log
+/design/publications/**/*.webp
+/design/publications/**/*.pdf
+/design/publications/**/pages.json

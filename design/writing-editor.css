@@ -1,0 +1,95 @@
+/* The same controls and preview are used in the desk and column editors. */
+.writing-editor{
+  --writing-paper:#fcf8f0;
+  --writing-rule:#b6a697;
+  --writing-accent:#733e32;
+  min-width:0;
+}
+.writing-editor select{
+  display:block;
+  max-width:100%;
+  padding:7px 12px;
+  margin-top:6px;
+  border:1px solid var(--writing-rule);
+  background:var(--writing-paper);
+  color:inherit;
+  font:inherit;
+}
+.writing-editor-controls{
+  display:flex;
+  align-items:start;
+  flex-wrap:wrap;
+  column-gap:16px;
+  row-gap:6px;
+  padding:8px 0;
+  border-block:1px solid var(--writing-rule);
+}
+.writing-modes,.writing-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px;
+}
+.writing-editor-controls button{
+  border:1px solid transparent;
+  min-height:44px;
+  margin:0;
+  padding:4px .62em;
+  color:var(--writing-accent);
+  font:400 14px/1.4 var(--sans);
+  transition:background-color var(--motion-feedback),color var(--motion-feedback),border-color var(--motion-feedback);
+}
+.writing-editor-controls button:hover{background:#efe3d6}
+.writing-editor-controls button[aria-pressed=true]{
+  border-color:var(--writing-accent);
+  background:var(--writing-accent);
+  color:var(--writing-paper);
+}
+.writing-panes{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+}
+.writing-editor[data-editor-view=split] .writing-panes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.writing-editor[data-editor-view=write] .writing-result,
+.writing-editor[data-editor-view=preview] .writing-source{display:none}
+.writing-editor .writing-source{margin-block:12px}
+.writing-editor .writing-source textarea{
+  min-height:8em;
+  resize:vertical;
+  background:var(--writing-paper);
+  font:400 16px/1.8 var(--sans);
+  tab-size:2;
+}
+.writing-result{
+  min-width:0;
+  min-height:8em;
+  max-height:38em;
+  margin-block:12px;
+  overflow:auto;
+  padding:12px clamp(12px,2vw,22px);
+  border:1px solid var(--writing-rule);
+  background:var(--writing-paper);
+  box-shadow:inset 0 2px transparent;
+  transition:box-shadow var(--motion-feedback) var(--motion-out);
+}
+.writing-result[aria-busy=true]{box-shadow:inset 0 2px var(--writing-rule);transition-delay:160ms}
+.collection-tools .inline-editor:not([hidden]){animation:open-editor 205ms var(--motion-out) both}
+@keyframes open-editor{from{opacity:.76;translate:0 5px}to{opacity:1;translate:none}}
+.writing-result .writing-preview{
+  min-width:0;
+  padding:0;
+  overflow-wrap:anywhere;
+  font:400 16px/1.85 var(--serif);
+}
+.writing-result .preview-status{margin:0;color:var(--secondary);font:400 14px/1.6 var(--sans)}
+.writing-result .preview-status:empty{display:none}
+.writing-preview p{margin:0 0 .8em}
+.writing-preview :is(h2,h3,h4,h5,h6){margin:.75em 0 .4em;font:500 1.2em/1.55 var(--serif)}
+.writing-preview blockquote{margin:1em 0;padding-left:1em;border-left:2px solid var(--writing-accent)}
+.writing-preview :is(ul,ol){padding-inline-start:1.5em}
+.writing-preview a{text-decoration:underline;text-underline-offset:.2em}
+.writing-preview pre{white-space:pre-wrap}
+@media(max-width:680px){
+  .writing-editor[data-editor-view=split] .writing-panes{grid-template-columns:1fr}
+  .writing-result{max-height:23em}
+}

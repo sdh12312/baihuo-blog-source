@@ -1,0 +1,255 @@
+:root {
+  --motion-out: cubic-bezier(.22, 1, .36, 1);
+  --motion-shift: cubic-bezier(.38, 0, .22, 1);
+  --motion-feedback: 180ms;
+  view-transition-name: none;
+}
+
+.section-notice {
+  box-sizing: border-box;
+  width: min(26rem, calc(100% - 2rem));
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid var(--border, #c7baa6);
+  background: var(--surface, #fcf8ef);
+  color: var(--text, #2c2823);
+  text-align: center;
+}
+.section-notice::backdrop { background: #211a1470; }
+.section-notice p { margin: 0 0 1rem; font: 500 1.5rem/1.5 var(--serif, serif); }
+.section-notice button {
+  min-height: 44px;
+  padding: 0 .75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+html[data-motion=still] *,
+html[data-motion=still] *::before,
+html[data-motion=still] *::after,
+html[data-motion=still] ::backdrop {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+body[data-view=home] { --page-snapshot: home-page; }
+body[data-view=reader] { --page-snapshot: article-index; }
+body[data-view=thoughts] { --page-snapshot: thoughts-index; }
+body[data-view=novels] { --page-snapshot: novels-index; }
+body[data-view=entry] { --page-snapshot: article-page; }
+body[data-view=search] { --page-snapshot: search-page; }
+body[data-view=club] { --page-snapshot: club-page; }
+body[data-view=about] { --page-snapshot: contact-page; }
+:root:active-view-transition .site > main { view-transition-name: var(--page-snapshot, none); }
+:root:active-view-transition body:not([data-view=home]) .site > main { background: var(--bg); }
+:root:active-view-transition .publication-stage > .publication-sheet:not([aria-hidden]) {
+  view-transition-name: bound-page;
+}
+::view-transition {
+  --page-cut: clamp(28px, 7vw, 96px);
+  --page-time: 345ms;
+  --page-ease: cubic-bezier(.42, .04, .18, 1);
+  pointer-events: none;
+  clip-path: inset(var(--transition-top, 0px) 0 var(--transition-bottom, 0px));
+}
+::view-transition-group(*) {
+  animation-duration: var(--page-time);
+  animation-timing-function: var(--page-ease);
+}
+::view-transition-old(*) {
+  animation: page-leave var(--page-time) var(--page-ease) both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(*) {
+  animation: page-arrive var(--page-time) var(--page-ease) both;
+  mix-blend-mode: normal;
+}
+html[data-route-flow=back]::view-transition-old(*) { animation-name: page-leave-back; }
+html[data-route-flow=back]::view-transition-new(*) { animation-name: page-arrive-back; }
+:root::view-transition-group(portal-aperture) { z-index: 10; animation-duration: 345ms; }
+:root::view-transition-old(portal-aperture) {
+  animation: portal-disclose 345ms var(--motion-out) both;
+}
+html[data-motion=still]::view-transition { display: none; }
+@keyframes page-leave {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 0 0, calc(-1 * var(--page-cut)) 100%, 0 100%); }
+}
+@keyframes page-arrive {
+  from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, calc(-1 * var(--page-cut)) 100%); }
+}
+@keyframes page-leave-back {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  to { clip-path: polygon(100% 0, 100% 0, 100% 100%, calc(100% + var(--page-cut)) 100%); }
+}
+@keyframes page-arrive-back {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, calc(100% + var(--page-cut)) 100%, 0 100%); }
+}
+@keyframes portal-disclose {
+  from { opacity: 1; }
+  to { opacity: 0; scale: 1.18; }
+}
+
+[data-theme-toggle] {
+  min-height: 44px;
+  white-space: nowrap;
+}
+.review > div, .admin-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  align-items: center;
+}
+.admin-header-controls { gap: 8px; }
+@media (max-width: 480px) {
+  .review > div { gap: 4px 9px; }
+}
+
+html[data-theme=dark] {
+  color-scheme: dark;
+  --dark-paper: #251b17;
+  --dark-surface: #342720;
+  --dark-raise: #48362b;
+  --dark-ink: #f3e9d5;
+  --dark-muted: #cbbba7;
+  --dark-rule: #776053;
+  --dark-accent: #efb68c;
+}
+
+html[data-theme=dark] body[data-direction=bc] {
+  --bg: var(--dark-paper);
+  --surface: var(--dark-surface);
+  --text: var(--dark-ink);
+  --secondary: var(--dark-muted);
+  --border: var(--dark-rule);
+  --accent: var(--dark-accent);
+  --hover: var(--dark-ink);
+  --folio-dark: var(--dark-raise);
+}
+
+html[data-theme=dark] .review {
+  background: var(--dark-paper);
+  color: var(--dark-muted);
+  border-color: var(--dark-rule);
+}
+html[data-theme=dark] .review .search-link { color: var(--dark-muted); }
+html[data-theme=dark] body[data-view=home] .masthead::before,
+html[data-theme=dark] body.nav-at-side .masthead nav::before { background: #251b17e6; }
+
+html[data-theme=dark] .review button:is(:hover, [aria-pressed=true]),
+html[data-theme=dark] .skip {
+  background: var(--dark-surface);
+  color: var(--dark-ink);
+}
+html[data-theme=dark] :is(.archive-peek, .archive-detail)::before { background: #342720f2; }
+html[data-theme=dark] .archive-dialog { --archive-veil: #17100c6b; }
+
+html[data-theme=dark] body[data-view=home] .archive-background {
+  mask-image: linear-gradient(105deg, transparent 17%, #0001 33%, #0009 56%, #000 83%);
+}
+html[data-theme=dark] .archive-light {
+  background: radial-gradient(ellipse at 76% 47%, #a9653824, transparent 66%);
+  mix-blend-mode: normal;
+}
+html[data-theme=dark] .archive-fallback {
+  background:
+    repeating-linear-gradient(104deg, transparent 0 28px, #211510a6 29px 30px, transparent 31px 46px),
+    repeating-linear-gradient(16deg, #614333 0 108px, #35231b 109px 111px, #a47755 112px 114px, #70503c 115px 117px);
+  mask-image: radial-gradient(ellipse at 75% 58%, #000 12%, #000a 52%, transparent 87%);
+  opacity: .7;
+}
+@media (max-width: 800px) {
+  html[data-theme=dark] body[data-view=home] .archive-background {
+    mask-image: linear-gradient(160deg, transparent 30%, #0002 47%, #000b 72%, #000 96%);
+    opacity: .86;
+  }
+  html[data-theme=dark] .archive-light {
+    background: radial-gradient(ellipse at 84% 67%, #a965381a, transparent 62%);
+  }
+}
+html[data-theme=dark] :is(#reader, #thoughts, #novels) {
+  --page-paper: var(--dark-surface);
+  --page-rule: var(--dark-rule);
+  --page-ink: var(--dark-ink);
+}
+html[data-theme=dark] :is(#thoughts, #novels) .collection-list .content-row time,
+html[data-theme=dark] .club-timeline time,
+html[data-theme=dark] .club-history-heading nav a[aria-current=location] { color: var(--dark-accent); }
+
+html[data-theme=dark] .reading-layout .entry-heading h1,
+html[data-theme=dark] .reading-layout .entry-body { color: var(--dark-ink); }
+html[data-theme=dark] .entry-summary p,
+html[data-theme=dark] .entry-toc ul,
+html[data-theme=dark] .search-status,
+html[data-theme=dark] .search-meta,
+html[data-theme=dark] .search-meta time,
+html[data-theme=dark] .search-form input::placeholder { color: var(--dark-muted); }
+html[data-theme=dark] .entry-body :is(h2, h3):target,
+html[data-theme=dark] #about .social-link .contact-arrow { color: var(--dark-accent); }
+html[data-theme=dark] .reading-layout .entry-heading { border-color: var(--dark-rule); }
+
+html[data-theme=dark] .club-heading,
+html[data-theme=dark] .club-page .club-heading h1,
+html[data-theme=dark] .reading-layout .entry-body blockquote,
+html[data-theme=dark] .entry-body pre,
+html[data-theme=dark] .collection .content-row:is(:hover, :focus-visible),
+html[data-theme=dark] .search-results a:is(:hover, :focus-visible),
+html[data-theme=dark] #about .social-link:is(:hover, :focus-within) {
+  background: var(--dark-surface);
+  color: var(--dark-ink);
+}
+html[data-theme=dark] :is(.club-timeline h3, .club-publication) { color: var(--dark-ink); }
+html[data-theme=dark] .club-timeline p { color: var(--dark-muted); }
+html[data-theme=dark] .club-timeline li:target h3 { color: var(--dark-accent); }
+html[data-theme=dark] :is(.club-heading .club-outlink, .search-form button) {
+  color: var(--dark-ink);
+  background: var(--dark-raise);
+}
+html[data-theme=dark] :is(.club-heading .club-outlink, .search-form button):is(:hover, :focus-visible),
+html[data-theme=dark] .admin-shell .primary {
+  color: var(--dark-paper);
+  background: var(--dark-accent);
+}
+html[data-theme=dark] .admin-shell .primary:not(:disabled):hover {
+  background: var(--dark-ink);
+  color: var(--dark-paper);
+}
+
+html[data-theme=dark] .admin-shell :is(.desk-upload, input:not([type=checkbox]), textarea, select),
+html[data-theme=dark] .admin-shell button:not(.primary, :disabled):hover {
+  background: var(--dark-surface);
+  color: var(--dark-ink);
+}
+html[data-theme=dark] .writing-editor {
+  --writing-paper: var(--dark-surface);
+  --writing-rule: var(--dark-rule);
+  --writing-accent: var(--dark-raise);
+}
+html[data-theme=dark] .writing-editor-controls button:is(:hover, [aria-pressed=true]),
+html[data-theme=dark] #essay-status { color: var(--dark-ink); background: var(--dark-raise); }
+
+html[data-theme=dark] body.publication-page {
+  --paper: var(--dark-paper);
+  --ink: var(--dark-ink);
+  --accent: var(--dark-accent);
+  --rule: var(--dark-rule);
+}
+html[data-theme=dark] .publication-page :is(.reader-desk, .reader-chapters, .reader-contents ul,
+  .reader-controls button, .reader-controls input, .reader-status) {
+  color: var(--dark-ink);
+  background: var(--dark-surface);
+}
+html[data-theme=dark] .publication-page .reader-controls button:not(:disabled):is(:hover, :focus-visible, [aria-pressed=true]) {
+  background: var(--dark-raise);
+  color: var(--dark-accent);
+}
